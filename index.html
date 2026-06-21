@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOBUX Budget Buddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" id="signinScreen">
+      <div class="hero-copy">
+        <p class="eyebrow">BOBUX Budget Buddy</p>
+        <h1>Track Robux spending without the math headache.</h1>
+        <p>
+          Sign in with only your Roblox username, set your monthly allowance,
+          then upload a spending screenshot to see what is left.
+        </p>
+      </div>
+
+      <form class="signin-panel" id="signinForm">
+        <label for="username">Roblox username</label>
+        <input id="username" name="username" type="text" autocomplete="username" placeholder="Example: BuilderKid42" required>
+        <p class="privacy-note">No password needed. This site never asks for one.</p>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section class="dashboard is-hidden" id="dashboard">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Budget dashboard</p>
+          <h1>Hi, <span id="displayName">player</span>.</h1>
+        </div>
+        <button class="secondary-button" id="resetButton" type="button">Start over</button>
+      </header>
+
+      <section class="setup-grid">
+        <form class="panel" id="allowanceForm">
+          <h2>Monthly allowance</h2>
+          <label for="allowance">How much money do you get this month?</label>
+          <div class="money-input">
+            <span>$</span>
+            <input id="allowance" name="allowance" type="number" min="0" step="1" value="100" required>
+          </div>
+          <button type="submit">Update budget</button>
+        </form>
+
+        <div class="panel">
+          <h2>Upload screenshot</h2>
+          <label class="upload-box" for="receiptUpload">
+            <span id="uploadText">Choose purchase screenshot</span>
+            <input id="receiptUpload" type="file" accept="image/*">
+          </label>
+          <p class="helper-text">
+            JavaScript will preview your screenshot here. Add or edit the
+            purchases below so the chart stays accurate.
+          </p>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-live="polite">
+        <article class="stat-card">
+          <span>Spent</span>
+          <strong id="spentTotal">$0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Left</span>
+          <strong id="leftTotal">$0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Status</span>
+          <strong id="budgetStatus">Ready</strong>
+        </article>
+      </section>
+
+      <section class="warning-banner" id="warningBanner">
+        Enter your allowance and purchases to get a spending warning.
+      </section>
+
+      <section class="content-grid">
+        <div class="panel chart-panel">
+          <div class="section-heading">
+            <h2>Spending chart</h2>
+            <span id="chartLabel">$0 of $0 used</span>
+          </div>
+          <div class="bar-chart" id="barChart" aria-label="Spending by category"></div>
+        </div>
+
+        <div class="panel preview-panel">
+          <h2>Screenshot preview</h2>
+          <div class="image-preview" id="imagePreview">
+            <span>No screenshot uploaded yet.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel purchases-panel">
+        <div class="section-heading">
+          <h2>Purchases and needs</h2>
+          <button class="secondary-button" id="addPurchaseButton" type="button">Add item</button>
+        </div>
+        <div class="purchase-list" id="purchaseList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
